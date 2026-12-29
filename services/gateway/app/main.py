@@ -69,12 +69,17 @@ def health() -> dict:
 
 
 @app.api_route(
+    "/api/{noun}",
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
+    include_in_schema=False,
+)
+@app.api_route(
     "/api/{noun}/{rest:path}",
     methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     summary="Forward to a service",
     description="Forwards /api/<noun>/<path> to the service that owns <noun>.",
 )
-async def forward(noun: str, rest: str, request: Request) -> Response:
+async def forward(noun: str, request: Request, rest: str = "") -> Response:
     base_url = SERVICE_URLS.get(noun)
     if base_url is None:
         return error(404, "NOT_FOUND", f"No service handles /api/{noun}.")

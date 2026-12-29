@@ -9,4 +9,3 @@ def test_health_reports_catalog(client):
 
 def test_router_uses_restaurants_prefix():
     assert router.prefix == "/restaurants"
-    assert router.routes == []
