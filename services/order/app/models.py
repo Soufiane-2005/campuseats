@@ -1,6 +1,8 @@
 """SQLAlchemy models for this service. Only this service reads these tables."""
 
-from sqlalchemy import BigInteger, ForeignKey, String
+from datetime import UTC, datetime
+
+from sqlalchemy import BigInteger, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -14,6 +16,9 @@ class Order(Base):
     restaurant_id: Mapped[int]
     status: Mapped[str] = mapped_column(String(20), default="created")
     total_centimes: Mapped[int] = mapped_column(BigInteger)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=lambda: datetime.now(UTC)
+    )
     items: Mapped[list["OrderItem"]] = relationship(order_by="OrderItem.id")
 
 
