@@ -37,6 +37,8 @@ Food-ordering app for a university campus. Four services behind an API gateway.
 - Money is stored as an integer number of centimes, never as a float.
 - Secrets only via environment variables; never commit .env.
 
+- Money fields and variables end in `_centimes` (e.g. `price_centimes`, `total_centimes`).
+
 ## Commands
 - make install   — install dev dependencies
 - make test      — run every service's tests
