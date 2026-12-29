@@ -1,5 +1,6 @@
 """Request and response shapes for the order service."""
 
+from datetime import datetime
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -35,3 +36,12 @@ class OrderOut(BaseModel):
     status: str
     items: list[OrderItemOut]
     total_centimes: int
+
+
+class OrderSummaryOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    status: str
+    total_centimes: int
+    created_at: datetime
