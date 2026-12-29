@@ -76,6 +76,7 @@ services:
       - "8003:8003"
     environment:
       DATABASE_URL: postgresql+psycopg://campuseats:campuseats@order-db:5432/order_db
+      CATALOG_URL: http://catalog:8002
     depends_on:
       order-db:
         condition: service_healthy
